@@ -21,7 +21,7 @@
 <div>
   <button id="castBtn">Cast / Reel (Space)</button>
   <button id="shopBtn">Shop: Better Rod — 60 coins</button>
-  <button id="restartBtn">New Day</button>
+  <button id="restartBtn">New Day (R)</button>
 </div>
 <div id="log"></div>
 <script>
@@ -53,7 +53,7 @@ function draw(){
   for(let i=0;i<5;i++){const fx=((i*190+t*(14+i*4))%980)-50;drawFish(fx,370+((i*37)%80),16+i*3,'rgba(10,40,60,.45)',false)}
   if(state==='caught'&&current){drawFish(430,240,current[3],current[2],false);ctx.fillStyle='#fff';ctx.font='bold 30px Georgia';ctx.textAlign='center';ctx.fillText(current[0]+'  +'+current[1]+' coins',440,170)}
   if(splash>0){ctx.strokeStyle='rgba(255,255,255,.8)';for(let r=6;r<40;r+=10){ctx.beginPath();ctx.arc(bob.x,bob.y,r*(1.4-splash),0,7);ctx.stroke()}}
-  if(state==='over'){ctx.fillStyle='rgba(6,24,40,.72)';ctx.fillRect(0,0,880,480);ctx.fillStyle='#fff';ctx.font='bold 40px Georgia';ctx.textAlign='center';ctx.fillText('🌅 Day over!',440,200);ctx.font='24px Georgia';ctx.fillText('You caught '+caught+' fish and earned '+coins+' coins.',440,248);ctx.fillText('Press New Day to fish again.',440,288)}
+  if(state==='over'){ctx.fillStyle='rgba(6,24,40,.72)';ctx.fillRect(0,0,880,480);ctx.fillStyle='#fff';ctx.font='bold 40px Georgia';ctx.textAlign='center';ctx.fillText('🌅 Day over!',440,200);ctx.font='24px Georgia';ctx.fillText('You caught '+caught+' fish and earned '+coins+' coins.',440,248);ctx.fillText('Press New Day (or R) to fish again.',440,288)}
   if(state==='idle'&&caught===0&&coins===0){ctx.fillStyle='rgba(6,24,40,.35)';ctx.fillRect(290,120,470,86);ctx.fillStyle='#fff';ctx.font='bold 30px Georgia';ctx.textAlign='center';ctx.fillText('Cast, wait for the bobber,',525,156);ctx.fillText('reel the instant it dips!',525,192)}
 }
 function cast(){if(state==='over')return;
@@ -64,7 +64,7 @@ function cast(){if(state==='over')return;
   else if(state==='waiting'){state='idle';say('Reeled in too early — nothing there. Cast again.')}
   hud()}
 cv.addEventListener('click',cast);document.getElementById('castBtn').onclick=cast;
-addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();cast()}});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();cast()}else if(e.code==='KeyR'){document.getElementById('restartBtn').click()}});
 document.getElementById('shopBtn').onclick=()=>{if(rod>1)say('You already own the Carbon Pro rod.');else if(coins>=60){coins-=60;rod=2;say('Carbon Pro rod bought! Golden Koi are twice as likely.')}else say('The Carbon Pro costs 60 coins — keep fishing!');hud()};
 document.getElementById('restartBtn').onclick=()=>{coins=0;caught=0;daylight=90;rod=1;log=[];state='idle';document.getElementById('log').innerHTML='';say('A new day dawns. Click the water to cast.');hud()};
 let last=performance.now();
